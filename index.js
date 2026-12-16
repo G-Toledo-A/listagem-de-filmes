@@ -10,9 +10,11 @@ app.set('view engine','ejs'); //definição do view engine, para carregar págin
 const port = 3500; //...........porta
 
 //rotas secundarias
-app.use('/filmes', rotaFilmes);
+//todas as rotas dentro do arquivo serão igual '/nome/rotaDoArquivo'
+app.use('/filmes', rotaFilmes); 
 
 //rota de página inicial
+/*
 app.get("/", (req, res) => {
     try{
         console.log("mostrando o Index");
@@ -23,6 +25,7 @@ app.get("/", (req, res) => {
         window.alert("algo deu errado");
     }
 });
+*/
 
 //carrega o servidor e diz qual porta escutar
 app.listen(port, () => {
