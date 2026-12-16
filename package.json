@@ -1,0 +1,21 @@
+{
+  "name": "treino_express",
+  "version": "1.0.0",
+  "description": "um projeto criado para treinar / entender node / express e cumprir o \"desafio\" d mn vatsuG",
+  "license": "ISC",
+  "author": "Irinelson",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "devStart": "nodemon index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
