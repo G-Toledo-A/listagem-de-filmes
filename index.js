@@ -1,29 +1,30 @@
-import express from "express";
-import cors from "cors";
+import express from "express"; //importação do modulo do express
+import cors from "cors";       //importação do modulo do cors
 
-const app = express();
+import {rota as rotaFilmes} from "./routes/filmes.js";
 
-//handlers
-app.use(
-    cors()
-);
+//inicialização+configuração
+const app = express(); //.......definição do programa
+app.use(cors()); //.............handlers
+app.set('view engine','ejs'); //definição do view engine, para carregar páginas(html)
+const port = 3500; //...........porta
 
-app.set('view engine','ejs');
-
-//porta
-const port = 3500;
+//rotas secundarias
+app.use('/filmes', rotaFilmes);
 
 //rota de página inicial
 app.get("/", (req, res) => {
     try{
-        //exibe uma página de texto, precisa de um 
-        res.render('index');
+        console.log("mostrando o Index");
+        //exibe uma página de texto, precisa de uma "view engine" pra funcionar
+        res.render('index', { text: "User" });
     }
     catch{
-
+        window.alert("algo deu errado");
     }
 });
 
+//carrega o servidor e diz qual porta escutar
 app.listen(port, () => {
     console.log("ouvindo:",port);
 });
